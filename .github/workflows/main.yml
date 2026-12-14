@@ -26,9 +26,9 @@ jobs:
           gradle-version: '8.9'
 
       - name: Create Android project
-        run: |
+        run: | 
           mkdir -p app/src/main/assets app/src/main/java/com/chicken/game
-
+          
           HTML=$(find . -maxdepth 1 -name '*.html' | head -n 1)
           test -n "$HTML"
           cp "$HTML" app/src/main/assets/index.html
@@ -74,12 +74,38 @@ jobs:
               }
           }
           EOF
+python -m pip install Pillow
 
-          cat > app/src/main/AndroidManifest.xml <<'EOF'
+python - <<'PY'
+from PIL import Image, ImageOps
+import os
+
+source = "photo_2026-12-14_21-24-13.jpg"
+sizes = {
+    "mdpi": 48,
+    "hdpi": 72,
+    "xhdpi": 96,
+    "xxhdpi": 144,
+    "xxxhdpi": 192
+}
+
+img = Image.open(source).convert("RGB")
+
+for density, size in sizes.items():
+    folder = f"app/src/main/res/mipmap-{density}"
+    os.makedirs(folder, exist_ok=True)
+    icon = ImageOps.fit(img, (size, size))
+    icon.save(f"{folder}/ic_launcher.png")
+
+print("Иконки созданы!")
+PY 
+cat > app/src/main/AndroidManifest.xml <<'EOF'
+
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <application
                   android:theme="@android:style/Theme.Material.Light.NoActionBar"
-                  android:label="Курочка с двора"
+android:icon="@mipmap/ic_launcher"
+android:label="Курочка с двора"
                   android:usesCleartextTraffic="true">
                   <activity
                       android:name=".MainActivity"
