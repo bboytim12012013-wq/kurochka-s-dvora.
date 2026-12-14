@@ -74,14 +74,14 @@ jobs:
               }
           }
           EOF
-python -m pip install Pillow
+          python -m pip install Pillow
 
-python - <<'PY'
-from PIL import Image, ImageOps
-import os
+          python - <<'PY'
+          from PIL import Image, ImageOps
+          import os
 
-source = "photo_2026-12-14_21-24-13.jpg"
-sizes = {
+           source = "photo_2026-12-14_21-24-13.jpg"
+           sizes = {
     "mdpi": 48,
     "hdpi": 72,
     "xhdpi": 96,
